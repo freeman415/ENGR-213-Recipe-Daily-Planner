@@ -18,15 +18,55 @@ The main loop is a sequence which prints instructions and questions to the user,
 
 Psuedocode
 
-struct pantry{};
-pantry p = {};
-struct recipe{};
-recipe recipe_list[] = {};
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
 
-recipe suggest_meal_f(){
+struct pantry{                                                     //Sets how many ingredients there are
+    char ingredient1[99];
+    char ingredient2[99];
+    char ingredient3[99];
+    char ingredient4[99];
+    char ingredient5[99];
+    char ingredient6[99];
+};
+    struct pantry pantry = {"apple","banana","carrot","d","egg","figs"};      //Naming ingredients
+struct recipe1{                                                        //Making first recipe
+    char recipe_name1[99];
+    char ingredient1[99];
+    char ingredient2[99];
+    char ingredient4[99];
+    int list1[6];                    //Setting how much of each ingredient is used
+};
+    struct recipe1 recipe1 = {"Food1","apple","banana","d",{11,22,00,44,0,0}};
+struct recipe2{                                                        //Making second recipe
+    char recipe_name2[99];
+    char ingredient3[99];
+    char ingredient5[99];
+    char ingredient6[99];
+    int list2[6];                    //Setting how much of each ingredient is used
+};
+    struct recipe2 recipe2 = {"Food2","carrot","egg","fig",{0,0,33,0,55,66}};
+int panty[6] = {111, 222, 333, 444, 555, 666};     //Setting how much of each ingredient is in the pantry
+
+void suggest_meal_f(){
+    int suggest_recipe1 = 1, suggest_recipe2 = 1;
+    for (int i=0; i<6; i++){
+        if (recipe1.list1[i] > panty[i]){
+            suggest_recipe2 = 0;
+        }
+        if (recipe2.list2[i] > panty[i]){
+            suggest_recipe2 = 0;
+        }
+    }
+        if (suggest_recipe1 = 1){
+            printf("\n%s can be made",recipe1.recipe_name1);
+        }
+        if (suggest_recipe2 = 1){
+            printf("\n%s can be made",recipe2.recipe_name2);
+}}
   //iterate through recipe list and determine which recipes have sufficient ingredients in pantry
   //select a recipe
-}
 
 int make_meal_f(struct recipe r){
   //reduce pantry by ingredients in recipe
@@ -39,7 +79,6 @@ int go_to_store_f(){
 
 int main(){
   //Loading?
-
   exit = false;
 
   do{
@@ -58,5 +97,5 @@ int main(){
         break;
     }
         
-  }while(!exit)
+  }while(!exit);
 }
