@@ -1,0 +1,62 @@
+Title: Recipe Daily Planner
+
+Summary: An application which tracks a user’s pantry, suggests recipes to cook, and then automatically removes the cooked items from the pantry. The user can refill the pantry by going to the store.
+
+Features:
+
+Contains a list of recipes, which is a structure with a name, description, and ingredients, and estimated time to make.
+
+Contains a pantry, which updates when the user makes a recipe or goes to the store
+
+Contains a suggester, which goes through the recipe list, calculates which recipes have the correct items in the pantry, and suggests only the recipes that are possible.
+
+Contains a function to go to the store, which refills the pantry with items if the user has sufficient money to buy ingredients.
+
+Contains a list of items at the store and their price.
+
+The main loop is a sequence which prints instructions and questions to the user, takes input on which recipe to make, and takes input on what to buy at the store.
+
+Psuedocode
+
+struct pantry{};
+pantry p = {};
+struct recipe{};
+recipe recipe_list[] = {};
+
+recipe suggest_meal_f(){
+  //iterate through recipe list and determine which recipes have sufficient ingredients in pantry
+  //select a recipe
+}
+
+int make_meal_f(struct recipe r){
+  //reduce pantry by ingredients in recipe
+}
+
+int go_to_store_f(){
+  //query user for what ingredients to buy
+  //add ingredients to pantry
+}
+
+int main(){
+  //Loading?
+
+  exit = false;
+
+  do{
+
+    //Query user for current action
+
+    switch(action){
+      case suggest_meal:
+        suggest_meal_f();
+        break;
+      case make_meal:
+        meak_meal_f();
+        break;
+      case go_to_store:
+        go_to_store_f();
+        break;
+    }
+        
+  }while(!exit)
+}
