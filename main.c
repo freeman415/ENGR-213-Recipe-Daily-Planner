@@ -96,9 +96,23 @@ int make_meal_f(struct recipe r){
   //reduce pantry by ingredients in recipe
 }
 
-int go_to_store_f(){
-  //query user for what ingredients to buy
-  //add ingredients to pantry
+void go_to_store_f(){                          //query user for what ingredients to buy and adds ingredients to pantry
+    int price[6] = {3,3,2,5,1,1}, input, total_cost = 0;
+    for(int i=0;i<pantry.list_length;i++){     //Displays how much stuff is in the pantry and costs
+        printf("Pantry contains %d %s\n",pantry.ingredient_count[i],pantry.ingredients[i]);
+        printf("%ss cost $%d each\n",pantry.ingredients[i], *(price+i));
+    }
+    for(int i=0;i<pantry.list_length;i++){     //Gets input for how much stuff is being bought
+        printf("Input number of %ss to buy: ",pantry.ingredients[i]);
+        scanf("%d", &input);
+        pantry.ingredient_count[i] += input;
+        *(price+i) *= input;
+        total_cost += *(price+i);
+    }
+    printf("The total cost is: $%d\n",total_cost);
+    for(int i=0;i<pantry.list_length;i++){     //Displays how much stuff is in the pantry and costs
+        printf("Pantry now contains %d %s\n",pantry.ingredient_count[i],pantry.ingredients[i]);
+    }
 }
 
 int main(){
@@ -108,6 +122,7 @@ int main(){
   do{
 
     suggest_meal_f();
+    go_to_store_f();
     exit=true;
     //Query user for current action
 
