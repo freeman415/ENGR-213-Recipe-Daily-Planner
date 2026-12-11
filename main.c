@@ -93,7 +93,24 @@ void suggest_meal_f(){
   //select a recipe
 
 int make_meal_f(struct recipe r){
-  //reduce pantry by ingredients in recipe
+    int found, j;
+    for(j=0;i<r.list_length;i++){       //going through every ingredient in the recipe
+        if(strcmp(pantry.ingredients[j], r.ingredients[i])==0){     //comparing ingredient names
+            pantry.ingredient_count[j] -= r.ingredient_count[i];    // ingredient quantity
+
+            found = 1;
+            break;
+        }
+    }
+
+    if(found==0){           //if the ingredient wanted it not there
+        printf("%s not found in the pantry.\n", r.ingredients[i]);
+        return 0;
+    }
+
+    printf("You made %s.\n", r.recipe_name);
+
+    return 1;
 }
 
 void go_to_store_f(){                          //query user for what ingredients to buy and adds ingredients to pantry
