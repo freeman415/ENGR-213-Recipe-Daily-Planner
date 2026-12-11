@@ -11,20 +11,38 @@ struct pantry{ //Ingredients already owned. List of ingredients, and quantity
     int ingredient_count[10];
     int list_length;
 };
-struct pantry pantry = {{"apple","banana","carrot","d","egg","figs"},{1,2,3,4,5,6},6}; //Initialize values for pantry
+
+struct pantry pantry = {
+    {"Eggs", "Bread", "Cheese", "Chicken", "Rice", "Butter"},
+    {12, 10, 8, 6, 5, 10},
+    6
+}; //Initialize values for pantry
 struct recipe{ //Recipe has a name, list of ingredients, and quantity
     char recipe_name[99];
     char ingredients[10][99];
     int ingredient_count[10];
     int list_length;
 };
-struct recipe recipe1 = {"Food1",{"apple","banana","d"},{11,22,1},3}; //Initialize test recipes
-struct recipe recipe2 = {"Food2",{"carrot","egg"},{2,2},2};
-struct recipe recipe3 = {"Food3",{"carrot","egg"},{1,2},2};
-struct recipe recipe4 = {"Food4",{"carrot","egg"},{2,1},2};
 
-struct recipe* recipe_list[] = {&recipe1,&recipe2,&recipe3,&recipe4}; //List of recipes, for suggester
-const int recipe_list_length = sizeof(recipe_list)/sizeof(recipe_list[0]);
+// Initialize six recipes
+struct recipe recipe1 = {"Scrambled Eggs", {"Eggs", "Butter"}, {2, 1}, 2};
+
+struct recipe recipe2 = {"Grilled Cheese", {"Bread", "Cheese", "Butter"}, {2, 2, 1}, 3};
+
+struct recipe recipe3 = {"Chicken Sandwich", {"Bread", "Cheese", "Chicken"}, {2, 1, 1}, 3};
+
+struct recipe recipe4 = {"Chicken Fried Rice", {"Eggs", "Chicken", "Rice", "Butter"}, {2, 1, 1, 1}, 4};
+
+struct recipe recipe5 = {"Cheese Omelette", {"Eggs", "Cheese", "Butter"}, {2, 2, 1}, 3};
+
+struct recipe recipe6 = {"Chicken and Rice", {"Chicken", "Rice", "Butter"}, {1, 1, 1}, 3};
+
+// List of all recipes
+struct recipe* recipe_list[] = {&recipe1, &recipe2, &recipe3, &recipe4, &recipe5, &recipe6};
+
+
+
+    const int recipe_list_length = sizeof(recipe_list)/sizeof(recipe_list[0]);
 
 void suggest_meal_f(){
     bool can_make; //tracks if each ingedient is available
