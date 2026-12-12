@@ -90,8 +90,8 @@ void suggest_meal_f(){
 
 int make_meal_f(struct recipe r){
     int found, j, i;
-    for(j=0;j<r.list_length;j++){       //going through every ingredient in the recipe
-        for(i=0;i<pantry.list_length;i++){       //going through every ingredient in the recipe
+    for(i=0;i<r.list_length;i++){       //going through every ingredient in the recipe
+        for(j=0;j<pantry.list_length;j++){       //going through every ingredient in the recipe
             if(strcmp(pantry.ingredients[j], r.ingredients[i])==0){     //comparing ingredient names
                 pantry.ingredient_count[j] -= r.ingredient_count[i];    // ingredient quantity
 
