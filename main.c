@@ -101,7 +101,7 @@ int make_meal_f(struct recipe r){
         }
     }
 
-    if(found==0){           //if the ingredient wanted it not there
+    if(found==0){           //if the ingredient wanted is not there
         printf("%s not found in the pantry.\n", r.ingredients[i]);
         return 0;
     }
