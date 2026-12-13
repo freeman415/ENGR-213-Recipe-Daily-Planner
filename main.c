@@ -91,7 +91,7 @@ void suggest_meal_f(){
 int make_meal_f(struct recipe r){
     int found, j, i;
     for(i=0;i<r.list_length;i++){       //going through every ingredient in the recipe
-        for(j=0;j<pantry.list_length;j++){       //going through every ingredient in the recipe
+        for(j=0;j<pantry.list_length;j++){       //searching pantry for ingredient in the recipe
             if(strcmp(pantry.ingredients[j], r.ingredients[i])==0){     //comparing ingredient names
                 pantry.ingredient_count[j] -= r.ingredient_count[i];    // ingredient quantity
 
@@ -99,13 +99,13 @@ int make_meal_f(struct recipe r){
                 break;
             }
         }
-    }
 
-    if(found==0){           //if the ingredient wanted is not there
+        if(found==0){           //if the ingredient wanted is not there
         printf("%s not found in the pantry.\n", r.ingredients[i]);
         return 0;
+        }
     }
-
+    
     printf("You made %s.\n", r.recipe_name);
 
     return 1;
