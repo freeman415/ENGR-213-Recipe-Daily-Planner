@@ -1,4 +1,3 @@
-// temporary terminal ui; leave main.c unchanged
 #define main original_main
 #include "main.c"
 #undef main
